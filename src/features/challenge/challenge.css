@@ -1,0 +1,38 @@
+/* Weekly challenge view */
+.chal-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.chal-head h2{font-size:1.4rem;font-weight:500;margin:0;letter-spacing:-.01em}
+.chal-summary{margin:14px 0 12px;color:var(--muted-foreground);font-size:.88rem}
+.chal-templates{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center;font-size:.8rem;color:var(--muted-foreground)}
+.chal-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;margin-bottom:12px;border:1px dashed var(--primary);border-radius:var(--radius);background:color-mix(in srgb,var(--primary) 6%,var(--card));font-size:.9rem}
+.chal-banner span{flex:1 1 200px}
+.chal-card{padding:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column;gap:12px}
+.chal-card.met{border-color:color-mix(in srgb,var(--primary) 55%,var(--border))}
+.chal-top{display:flex;align-items:center;gap:8px}
+.chal-title{flex:1;min-width:0;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap;word-break:break-word}
+.chal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cday-wrap{position:relative}
+.cday{width:100%;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:64px;padding:6px 2px;border-radius:10px;border:1px solid var(--input);background:transparent;color:var(--foreground);cursor:pointer;transition:background .15s,border-color .15s}
+.cday:focus-visible,.cday-minus:focus-visible{outline:none;box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--ring)}
+.cday .dw{font-size:.66rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground)}
+.cday .dn{font-weight:600;font-size:.95rem}
+.cday .dc{font-size:.68rem;min-height:14px;color:var(--muted-foreground);font-variant-numeric:tabular-nums;display:inline-flex;align-items:center}
+.cday.done{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.cday.done .dw,.cday.done .dc{color:color-mix(in srgb,var(--primary-foreground) 85%,transparent)}
+.cday.partial{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,transparent)}
+.cday.missed{background:var(--muted);color:var(--muted-foreground);border-style:dashed}
+.cday.today:not(.done){border-color:var(--ring)}
+.cday.today{box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--ring)}
+.cday.future{opacity:.45;cursor:default}
+.cday-minus{position:absolute;top:3px;right:3px;width:18px;height:18px;padding:0;border-radius:50%;border:0;background:var(--background);color:var(--foreground);display:grid;place-items:center;cursor:pointer;opacity:.9}
+.chal-progress{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted-foreground)}
+.chal-bar{flex:1 1 140px;height:6px;border-radius:3px;background:var(--muted);overflow:hidden}
+.chal-bar i{display:block;height:100%;width:0;background:var(--primary);border-radius:3px;transition:width .25s}
+.chal-ok{display:inline-flex;gap:4px;align-items:center;color:var(--primary);font-weight:600}
+.chal-history{margin-top:16px;font-size:.88rem}
+.chal-history summary{cursor:pointer;font-weight:600;margin-bottom:8px}
+.chal-hrow{display:flex;align-items:center;gap:10px;width:100%;font:inherit;text-align:left;padding:8px 12px;margin-bottom:6px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--foreground);cursor:pointer}
+.chal-hrow:hover{border-color:var(--input)}
+.chal-hrow .hw{flex:1}
+.chal-hrow .hd{display:inline-flex;gap:3px}
+.chal-hrow .hd i{width:9px;height:9px;border-radius:50%;border:1px solid var(--primary);display:inline-block}
+.chal-hrow .hd i.on{background:var(--primary)}
